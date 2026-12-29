@@ -18,4 +18,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: HIPAACKR/ubisast-check/recheck@main
+      - uses: HIPAACKR/ubisast-check/recheck@af7cd0e622d280a8753bba16f364f73859d8c86c # v1.0.0
