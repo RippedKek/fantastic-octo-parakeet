@@ -16,6 +16,16 @@ def list_orders():
     return jsonify([dict(row) for row in rows])
 
 
+@bp.get("/orders/total")
+@signed_in
+def orders_total():
+    row = db.get().execute(
+        "SELECT COUNT(*) AS orders, COALESCE(SUM(total), 0) AS total FROM orders WHERE customer_id = ?",
+        (session["customer_id"],),
+    ).fetchone()
+    return jsonify(dict(row))
+
+
 @bp.get("/orders/<int:order_id>")
 @signed_in
 def one_order(order_id):
